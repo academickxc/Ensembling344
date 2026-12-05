@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
 from sklearn.preprocessing import OneHotEncoder
@@ -21,9 +23,11 @@ CONTINUOUS = ["temp", "hum", "windspeed"]
 CATEGORICAL_NONBINARY = ["season", "mnth", "hr", "weekday", "weathersit"]
 CATEGORICAL_BINARY = ["yr", "holiday", "workingday"]
 
-CV = TimeSeriesSplit()
+TIME_SERIES_CV = TimeSeriesSplit()
+SHARED_METRIC = "neg_root_mean_squared_error"
 
 
+@lru_cache(maxsize=1)
 def preprocess():
 
     # load dataset
@@ -46,7 +50,7 @@ def load_train_data() -> tuple:
     Returns the tuple (X_tr, y_tr)
     """
     X_tr, _, y_tr, _ = preprocess()
-    return X_tr, y_tr
+    return X_tr.copy(), y_tr.copy()
 
 
 # strictly off limits until final benchmarking
@@ -55,7 +59,7 @@ def load_test_data() -> tuple:
     Returns the tuple (X_te, y_te)
     """
     _, X_te, _, y_te = preprocess()
-    return X_te, y_te
+    return X_te.copy(), y_te.copy()
 
 
 # to be used for knn and ridge
@@ -84,3 +88,4 @@ def encode_categorical():
 # ColumnTransformer on entire X or just X_tr (i.e. do I transform then split or vice versa)?
 # -> transforming should happen inside pipeline of individual models.
 # Unknown feature handling? -> Ignore
+# Could scale features if don't trust UCI's normalization.
