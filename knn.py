@@ -1,7 +1,6 @@
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.model_selection import GridSearchCV
-
-# from preprocessing import SHARED_METRIC, TIME_SERIES_CV
+from preprocessing import SHARED_METRIC, TIME_SERIES_CV
 
 def tune_knn(X_tr, y_tr):
 
