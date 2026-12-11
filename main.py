@@ -12,13 +12,11 @@ from ridge import compare_ridge_models
 
 X_tr, y_tr = load_train_data()
 
-ridge_results, best_ridge = compare_ridge_models(X_tr, y_tr)
-
 # Tuned fitted models
 models = {
     "rf": train_rf(X_tr, y_tr),
     "knn": train_knn(X_tr, y_tr),
-    "ridge": best_ridge,
+    "ridge": compare_ridge_models(X_tr, y_tr)[1],
     "grad": train_gb(X_tr, y_tr), # to be implemented
 }
 

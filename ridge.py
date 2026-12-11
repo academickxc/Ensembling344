@@ -85,10 +85,7 @@ def get_ridge_models():
 
 
 # trains pipeline of [best] specified model
-def train_ridge(X_tr, y_tr):
-
-    # Best performing ridge model
-    pipeline = get_ridge_models()["Interaction Ridge"]
+def train_ridge(pipeline, X_tr, y_tr):
 
     # Regularization parameters to evaluate
     param_grid = {"ridge__alpha": np.logspace(-8, 4, 25)}
@@ -107,7 +104,7 @@ def train_ridge(X_tr, y_tr):
     # Fit model and determine optimal alpha
     grid_search.fit(X_tr, y_tr)
 
-    return grid_search.best_estimator_
+    return grid_search
 
 
 # compares the different ridge models, with their specific regulariation coefficient
