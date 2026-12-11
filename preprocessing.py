@@ -1,6 +1,7 @@
 from functools import lru_cache
 
 from sklearn.compose import ColumnTransformer
+from sklearn.discriminant_analysis import StandardScaler
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
 from sklearn.preprocessing import OneHotEncoder
 from ucimlrepo import fetch_ucirepo
@@ -78,6 +79,12 @@ def encode_categorical():
                 "onehot",
                 OneHotEncoder(sparse_output=False, handle_unknown="ignore"),
                 CATEGORICAL_NONBINARY,
+            ), 
+            (
+                # Fix small nonzero standard deviations of continuous features
+                "scale",
+                StandardScaler(),
+                CONTINUOUS
             )
         ],
         # don't throw away non-transformed features
