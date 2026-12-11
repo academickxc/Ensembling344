@@ -58,10 +58,14 @@ for name, model in (baselines | models | ensembles).items():
 # Load test data
 X_te, y_te = load_test_data()
 
-# Test each of the 7 estimators.
-test_scores = {}
-for name, estimator in (baselines | models | ensembles).items():
-    test_scores[name] = root_mean_squared_error(y_te, estimator.predict(X_te))
+# # Test each of the 7 estimators.
+# test_scores = {}
+# for name, estimator in (baselines | models | ensembles).items():
+#     test_scores[name] = root_mean_squared_error(y_te, estimator.predict(X_te))
 
 # All discussion and analysis to be based on eval_scores.
 # test_scores to simply be reported.
+
+for name, model in (baselines | models | ensembles).items():
+    print(f'test_score {name}: {np.mean(eval_scores[name]["test_score"])}')
+    print(f'train_score {name}: {np.mean(eval_scores[name]["train_score"])}')
