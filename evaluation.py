@@ -11,5 +11,6 @@ def eval_model(model, X_tr, y_tr):
         scoring=SHARED_METRIC,
         cv=TIME_SERIES_CV,
         n_jobs=-1,
+        return_train_score=True,
     )
     return scores

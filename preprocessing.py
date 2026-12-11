@@ -1,9 +1,8 @@
 from functools import lru_cache
 
 from sklearn.compose import ColumnTransformer
-from sklearn.discriminant_analysis import StandardScaler
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from ucimlrepo import fetch_ucirepo
 
 # High-level preprocessing overview
@@ -28,7 +27,7 @@ TIME_SERIES_CV = TimeSeriesSplit(
     max_train_size=10000,  # sklearn doc example claims this makes performance of the CV folds more stable.
     test_size=1000,  # same doc claims this is enough
 )
-SHARED_METRIC = "neg_root_mean_squared_error"
+SHARED_METRIC = "neg_root_mean_squared_error" # for hyperparameter tuning and evaluation
 
 
 @lru_cache(maxsize=1)
