@@ -1,46 +1,57 @@
 import numpy as np
+from ridge import train_ridge
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import StackingRegressor, VotingRegressor
 from sklearn.metrics import root_mean_squared_error
 
 from evaluation import eval_model
-from preprocessing import load_train_data
+from gradboost import train_gb
+from knn import train_knn
+from preprocessing import load_test_data, load_train_data
+from randomforest import train_rf
 
 X_tr, y_tr = load_train_data()
 
-from randomforest import train_rf
-from knn import train_knn
-# from ridge import train_ridge
-from gradboost import train_gb
 
-# Tuned fitted models
+# Coalesce tuned fitted models
 models = {
     "rf": train_rf(X_tr, y_tr),
     "knn": train_knn(X_tr, y_tr),
-    "ridge": train_ridge(X_tr, y_tr), # to be implemented
-    "grad": train_gb(X_tr, y_tr), # to be implemented
+    "ridge": train_ridge(X_tr, y_tr),
+    "grad": train_gb(X_tr, y_tr),
 }
 
-baselines = {
-    "baseline": DummyRegressor().fit(X_tr, y_tr)
-}
+# Determine baselines
+baselines = {"baseline": DummyRegressor().fit(X_tr, y_tr)}
 
-# Conjur up ensembles
+
+eval_scores = {}
+# Evaluate the 4 individual models and 1 baseline
+for name, model in (baselines | models).items():
+    eval_scores[name] = eval_model(model, X_tr, y_tr)
+
+# Determine weights by inverse average eval test score of each model via vectorized reciprocal.
+avg_eval_test_scores = np.array([np.mean(eval_scores[name]["test_score"]) for name in models])
+inv = 1 / avg_eval_test_scores
+weights = inv / np.sum(inv)
+
 ensembles = {
     "vote": VotingRegressor(estimators=list(models.items()), n_jobs=-1).fit(X_tr, y_tr),
-    "dvote": VotingRegressor(estimators=list(models.items()), weights=np.ones(4), n_jobs=-1).fit(X_tr, y_tr),
-    # and others
+    "dvote": VotingRegressor(
+        estimators=list(models.items()), weights=weights, n_jobs=-1).fit(X_tr, y_tr),
 }
 
-# Evaluate each of 7 estimators - 4 individual models, 1 baseline, and 2 ensembles.
-eval_scores = {}
-for name, estimator in (baselines | models | ensembles).items():
-    eval_scores[name] = -1 * eval_model(estimator, X_tr, y_tr)
+# Evaluate the 2 ensembles and add scores to eval_scores
+for name, ensemble in ensembles.items():
+    eval_scores[name] = eval_model(ensemble, X_tr, y_tr)
 
+# Load test data
+X_te, y_te = load_test_data()
 
 # Test each of the 7 estimators.
 test_scores = {}
 for name, estimator in (baselines | models | ensembles).items():
-    test_scores[name] = estimator.score(X_te, y_te)
+    test_scores[name] = root_mean_squared_error(y_te, estimator.predict(X_te))
 
-# Finalize and benchmark winner on test data. # Can make zero decisions based off these scores.
+# All discussion and analysis to be based on eval_scores.
+# test_scores to simply be reported.

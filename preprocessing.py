@@ -28,7 +28,7 @@ TIME_SERIES_CV = TimeSeriesSplit(
     max_train_size=10000,  # sklearn doc example claims this makes performance of the CV folds more stable.
     test_size=1000,  # same doc claims this is enough
 )
-SHARED_METRIC = "neg_root_mean_squared_error"
+SHARED_METRIC = "neg_root_mean_squared_error" # for hyperparameter tuning and evaluation
 
 
 @lru_cache(maxsize=1)
