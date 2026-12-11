@@ -1,9 +1,8 @@
 from functools import lru_cache
 
 from sklearn.compose import ColumnTransformer
-from sklearn.discriminant_analysis import StandardScaler
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
-from sklearn.preprocessing import OneHotEncoder
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from ucimlrepo import fetch_ucirepo
 
 # High-level preprocessing overview
