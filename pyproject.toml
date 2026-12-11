@@ -1,3 +1,23 @@
 [project]
-name = "Ensembling-344"
-dependencies = ["ucimlrepo"]
+name = "ensembling344"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Academickxc", email = "jkarat@uw.edu" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "ucimlrepo>=0.0.7",
+]
+
+[project.scripts]
+ensembling344 = "ensembling344:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
