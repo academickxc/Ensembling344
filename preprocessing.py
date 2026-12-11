@@ -23,7 +23,10 @@ CONTINUOUS = ["temp", "hum", "windspeed"]
 CATEGORICAL_NONBINARY = ["season", "mnth", "hr", "weekday", "weathersit"]
 CATEGORICAL_BINARY = ["yr", "holiday", "workingday"]
 
-TIME_SERIES_CV = TimeSeriesSplit()
+TIME_SERIES_CV = TimeSeriesSplit(
+    max_train_size=10000,  # sklearn doc example claims this makes performance of the CV folds more stable.
+    test_size=1000,  # same doc claims this is enough
+)
 SHARED_METRIC = "neg_root_mean_squared_error"
 
 
@@ -38,8 +41,11 @@ def preprocess():
     # drop columns useless for all 5 models
     X = X.drop(columns=["dteday", "atemp"])
 
+    # Merge weathersit type 3 and type4 due to extreme rarity of type 4.
+    X["weathersit"] = X["weathersit"].replace(4, 3)
+
     # split the encoded features. rows are ordered chronologically, thus temporal structure is respected.
-    # Because shuffling is off this, deterministically, always splits teh data into the same 80-20 split.
+    # Because shuffling is off this, deterministically, always splits the data into the same 80-20 split.
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, shuffle=False, test_size=0.2)
 
     return X_tr, X_te, y_tr, y_te
