@@ -8,17 +8,18 @@ from gradboost import train_gb
 from knn import train_knn
 from preprocessing import load_test_data, load_train_data
 from randomforest import train_rf
-from ridge import train_ridge
+from ridge import compare_ridge_models
 
 X_tr, y_tr = load_train_data()
 
+ridge_results, best_ridge = compare_ridge_models(X_tr, y_tr)
 
-# Coalesce tuned fitted models
+# Tuned fitted models
 models = {
     "rf": train_rf(X_tr, y_tr),
     "knn": train_knn(X_tr, y_tr),
-    "ridge": train_ridge(X_tr, y_tr),
-    "grad": train_gb(X_tr, y_tr),
+    "ridge": best_ridge,
+    "grad": train_gb(X_tr, y_tr), # to be implemented
 }
 
 # Determine baselines
