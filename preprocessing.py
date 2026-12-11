@@ -79,13 +79,13 @@ def encode_categorical():
                 "onehot",
                 OneHotEncoder(sparse_output=False, handle_unknown="ignore"),
                 CATEGORICAL_NONBINARY,
-            ), 
+            ),
             (
                 # Fix small nonzero standard deviations of continuous features
                 "scale",
                 StandardScaler(),
-                CONTINUOUS
-            )
+                CONTINUOUS,
+            ),
         ],
         # don't throw away non-transformed features
         remainder="passthrough",
