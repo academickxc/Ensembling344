@@ -7,18 +7,19 @@ from preprocessing import load_train_data
 
 X_tr, y_tr = load_train_data()
 
+from randomforest import train_rf
+from knn import train_knn
+# from ridge import train_ridge
+# from grad import train_grad
+
 # Tuned fitted models
 models = {
-    "rf": function,
-    "knn": function,
-    "ridge": function,
-    "grad": function,
+    "rf": train_rf(X_tr, y_tr),
+    "knn": train_knn(X_tr, y_tr),
+    "ridge": train_ridge(X_tr, y_tr), # to be implemented
+    "grad": train_grad(X_tr, y_tr), # to be implemented
     "baseline": DummyRegressor(),
 }
-
-# Evaluate each model, equivalently, in isolation.
-for model in models.values():
-    eval_model(model, X_tr, y_tr)
 
 # Conjur up ensembles
 ensembles = {
@@ -29,7 +30,15 @@ ensembles = {
     # and others
 }
 
-# Evalute each ensemble, equivalenty, in isolation.
+# Evaluate each of 7 estimators - 4 individual models, 1 baseline, and 2 ensembles.
+eval_scores = {}
+for name, estimator in (models | ensembles).items():
+    eval_scores[name] = eval_model(model, X_tr, y_tr)
 
+
+# Test each of the 7 estimators.
+test_scores = {}
+for name, estimator in (models | ensembles).items():
+    test_scores[name] = estimator.score(X_te, y_te)
 
 # Finalize and benchmark winner on test data.
