@@ -1,11 +1,5 @@
-import sys
-from pathlib import Path
-
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import GridSearchCV
-
-# Shared harness lives in ../Git
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Git"))
 from preprocessing import SHARED_METRIC, TIME_SERIES_CV  # noqa: E402
 
 
