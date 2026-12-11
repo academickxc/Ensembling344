@@ -16,11 +16,10 @@ def tune_gb(X_tr, y_tr):
     search = GridSearchCV(
         HistGradientBoostingRegressor(early_stopping=False, random_state=11),
         param_grid={
-            "loss": ["squared_error", "absolute_error", "poisson"],
-            "learning_rate": [0.01, 0.03, 0.05, 0.1],
-            "max_iter": [50, 100, 250, 1000],
-            "min_samples_leaf": [1, 5, 20, 50],         #default is 20
-            "max_leaf_nodes": [7, 15, 31, 63],
+            "loss": ["squared_error", "poisson"],
+            "learning_rate": [0.03, 0.1, 0.3],
+            "max_iter": [100, 300, 1000],
+            "max_leaf_nodes": [15, 31, 63],
         },
         cv=TIME_SERIES_CV,
         scoring=SHARED_METRIC,
@@ -39,10 +38,9 @@ def train_gb(X_tr, y_tr):
     """
     model = HistGradientBoostingRegressor(
         loss="poisson",
-        learning_rate=0.05,
-        max_iter=1000,
-        min_samples_leaf=20,
-        max_leaf_nodes=7,
+        learning_rate=0.1,
+        max_iter=300,
+        max_leaf_nodes=15,
         early_stopping=False,
         random_state=11,
     )
