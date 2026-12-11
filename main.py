@@ -24,9 +24,7 @@ models = {
 # Conjur up ensembles
 ensembles = {
     "vote": VotingRegressor(estimators=list(models.items()), n_jobs=-1),
-    "dvote": VotingRegressor(
-        estimators=list(models.items()), weights=np.ones(4), n_jobs=-1
-    ),
+    "dvote": VotingRegressor(estimators=list(models.items()), weights=np.ones(4), n_jobs=-1),
     # and others
 }
 
