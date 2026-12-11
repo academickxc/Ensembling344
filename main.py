@@ -10,14 +10,16 @@ X_tr, y_tr = load_train_data()
 
 from randomforest import train_rf
 from knn import train_knn
-# from ridge import train_ridge
+from ridge import compare_ridge_models
 from gradboost import train_gb
+
+ridge_results, best_ridge = compare_ridge_models(X_tr, y_tr)
 
 # Tuned fitted models
 models = {
     "rf": train_rf(X_tr, y_tr),
     "knn": train_knn(X_tr, y_tr),
-    "ridge": train_ridge(X_tr, y_tr), # to be implemented
+    "ridge": best_ridge,
     "grad": train_gb(X_tr, y_tr), # to be implemented
 }
 
