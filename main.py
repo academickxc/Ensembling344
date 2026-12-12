@@ -1,3 +1,5 @@
+from textwrap import fill
+
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -24,8 +26,57 @@ models = {
     "rf": train_rf(X_tr, y_tr),
     "knn": train_knn(X_tr, y_tr),
     "ridge": best_ridge,
-    "grad": train_gb(X_tr, y_tr), # to be implemented
+    "grad": train_gb(X_tr, y_tr),
 }
+
+# Report the selected tuning parameters from the models used in this run.
+tuned_parameters = {
+    "rf": ("n_estimators", "max_depth", "min_samples_leaf", "max_features"),
+    "knn": ("knn__n_neighbors", "knn__p"),
+    "ridge": ("ridge__alpha",),
+    "grad": ("loss", "learning_rate", "max_iter", "max_leaf_nodes"),
+}
+model_labels = {
+    "rf": "Random Forest",
+    "knn": "KNN",
+    "ridge": ridge_results.iloc[0]["Model"],
+    "grad": "Gradient Boosting",
+}
+parameter_rows = []
+for name, model in models.items():
+    params = model.get_params()
+    selected = [
+        f"{key.split('__')[-1]}={params[key]}" for key in tuned_parameters[name]
+    ]
+    parameter_rows.append({
+        "Model": model_labels[name],
+        "Selected hyperparameters": ", ".join(selected),
+    })
+
+print("\nBase model hyperparameters")
+table_data = pd.DataFrame(parameter_rows)
+print(table_data.to_string(index=False))
+
+table_data["Selected hyperparameters"] = table_data["Selected hyperparameters"].map(
+    lambda value: fill(value, width=52)
+)
+params_fig, params_ax = plt.subplots(figsize=(10, 3))
+params_ax.axis("off")
+params_table = params_ax.table(
+    cellText=table_data.values,
+    colLabels=table_data.columns,
+    colWidths=[0.28, 0.72],
+    cellLoc="left",
+    colLoc="left",
+    loc="center",
+)
+params_table.auto_set_font_size(False)
+params_table.set_fontsize(11)
+params_table.scale(1, 2.5)
+for column in range(len(table_data.columns)):
+    params_table[0, column].set_facecolor("#e8eff7")
+    params_table[0, column].set_text_props(weight="bold")
+params_fig.savefig("best_model_parameters.png", dpi=300, bbox_inches="tight")
 
 eval_scores = {}
 # Evaluate the four individual models.

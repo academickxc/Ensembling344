@@ -16,7 +16,9 @@ def train_knn(X_tr, y_tr):
 
     # Creates pipeline, to encode categorical and scale continuous features
     knn_pipeline = Pipeline(
-        [("encode_and_scale", encode_categorical()), ("knn", KNeighborsRegressor())]
+        [## ("encode_and_scale", 
+          ## encode_categorical()), 
+          ("knn", KNeighborsRegressor())]
     )
 
     search = GridSearchCV(
