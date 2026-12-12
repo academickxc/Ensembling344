@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.model_selection import TimeSeriesSplit, train_test_split
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
@@ -31,10 +32,22 @@ SHARED_METRIC = "neg_root_mean_squared_error" # for hyperparameter tuning and ev
 
 
 @lru_cache(maxsize=1)
+def _load_bike_sharing():
+    return fetch_ucirepo(id=275)
+
+
+def load_timestamps():
+    features = _load_bike_sharing().data.features
+    return pd.to_datetime(features["dteday"]) + pd.to_timedelta(
+        features["hr"], unit="h"
+    )
+
+
+@lru_cache(maxsize=1)
 def preprocess():
 
     # load dataset
-    bike_sharing = fetch_ucirepo(id=275)
+    bike_sharing = _load_bike_sharing()
     X = bike_sharing.data.features
     y = bike_sharing.data.targets["cnt"]
 

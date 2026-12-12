@@ -84,9 +84,7 @@ def get_ridge_models():
     }
 
 
-# trains pipeline of [best] specified model
 def train_ridge(pipeline, X_tr, y_tr):
-
     # Regularization parameters to evaluate
     param_grid = {"ridge__alpha": np.logspace(-8, 4, 25)}
 
